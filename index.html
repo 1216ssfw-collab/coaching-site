@@ -1,0 +1,727 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>くうしる | コーチングから生まれた、小さな物語。</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;500;700;800&family=Zen+Maru+Gothic:wght@500;700;900&family=Fraunces:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Caveat:wght@500;600;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/theme.css?v=3">
+<style>
+/* ===== HERO (POP magazine) ===== */
+.hero-portal {
+  padding: 40px 0 80px;
+  position: relative;
+  background:
+    radial-gradient(circle at 85% 15%, var(--accent-2) 0%, transparent 28%),
+    radial-gradient(circle at 10% 85%, var(--bg-pink) 0%, transparent 35%),
+    var(--bg);
+  overflow: hidden;
+}
+.hero-portal::before {
+  content: "\2605";
+  position: absolute;
+  top: 80px; left: 6%;
+  font-size: 40px;
+  color: var(--accent-3);
+  transform: rotate(-12deg);
+  animation: float 4s ease-in-out infinite;
+}
+.hero-portal::after {
+  content: "\2735";
+  position: absolute;
+  bottom: 120px; right: 8%;
+  font-size: 50px;
+  color: var(--sky);
+  transform: rotate(18deg);
+  animation: float 5s ease-in-out infinite reverse;
+}
+@keyframes float { 50% { transform: translateY(-10px) rotate(15deg); } }
+.hero-portal .issue-strip {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 3px solid var(--ink);
+  border-bottom: 3px solid var(--ink);
+  padding: 14px 0;
+  margin-bottom: 48px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: var(--ink);
+  background: var(--accent-2);
+  padding-left: 20px;
+  padding-right: 20px;
+}
+.hero-portal .issue-strip .issue-num {
+  font-family: var(--font-en);
+  font-style: italic;
+  font-weight: 900;
+  font-size: 18px;
+  color: var(--accent-3);
+}
+.feature-grid {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr;
+  gap: 40px;
+}
+.feature-main {
+  position: relative;
+  cursor: pointer;
+  overflow: hidden;
+  aspect-ratio: 16/11;
+  border: 3px solid var(--ink);
+  border-radius: 24px;
+  box-shadow: 8px 8px 0 var(--ink);
+  transition: all 0.2s;
+}
+.feature-main:hover { transform: translate(-3px,-3px); box-shadow: 11px 11px 0 var(--ink); }
+.feature-main .thumb {
+  position: absolute; inset: 0;
+  background: var(--bg-deep);
+  transition: transform 0.8s;
+}
+.feature-main:hover .thumb { transform: scale(1.03); }
+.feature-main .thumb::after {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(180deg, transparent 30%, rgba(46,42,36,0.65) 100%);
+}
+.feature-main .overlay {
+  position: absolute; inset: 0;
+  padding: 48px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  color: var(--cream);
+  z-index: 2;
+}
+.feature-main .overlay .feat-tag {
+  font-family: var(--font-en);
+  font-style: italic;
+  font-size: 12px;
+  letter-spacing: 0.3em;
+  color: var(--accent-soft);
+  margin-bottom: 12px;
+}
+.feature-main .overlay h1 {
+  font-size: clamp(26px, 3.2vw, 42px);
+  font-weight: 900;
+  line-height: 1.5;
+  letter-spacing: 0.02em;
+  color: var(--cream);
+  margin-bottom: 16px;
+  max-width: 640px;
+  text-shadow: 3px 3px 0 var(--accent-3);
+}
+.feature-main .badge-wrap {
+  position: absolute; top: 24px; right: 24px; z-index: 3;
+}
+.feature-main .overlay .meta {
+  font-size: 12px;
+  letter-spacing: 0.15em;
+  opacity: 0.9;
+  display: flex; gap: 16px;
+}
+.feature-side { display: flex; flex-direction: column; gap: 32px; }
+.feature-side .side-item {
+  display: grid;
+  grid-template-columns: 110px 1fr;
+  gap: 20px;
+  cursor: pointer;
+  padding-bottom: 24px;
+  border-bottom: 1px solid var(--line);
+}
+.feature-side .side-item:last-child { border-bottom: none; }
+.feature-side .side-thumb {
+  aspect-ratio: 1/1;
+  overflow: hidden;
+  background: var(--bg-deep);
+  position: relative;
+}
+.feature-side .side-body .cat {
+  font-family: var(--font-en);
+  font-style: italic;
+  font-size: 11px;
+  letter-spacing: 0.25em;
+  color: var(--ink-mute);
+  margin-bottom: 8px;
+}
+.feature-side .side-body h3 {
+  font-size: 15px;
+  line-height: 1.75;
+  color: var(--ink);
+  transition: color 0.2s;
+}
+.feature-side .side-item:hover h3 { color: var(--accent); }
+.feature-side .side-body .meta {
+  font-size: 11px;
+  color: var(--ink-mute);
+  margin-top: 8px;
+  letter-spacing: 0.1em;
+}
+
+@media (max-width: 900px) {
+  .feature-grid { grid-template-columns: 1fr; }
+  .feature-main { aspect-ratio: 4/3; }
+  .feature-main .overlay { padding: 28px; }
+}
+
+/* ===== Search / Theme bar ===== */
+.search-bar-wrap {
+  padding: 56px 0;
+  background: var(--bg-mint);
+  border-top: 3px solid var(--ink);
+  border-bottom: 3px solid var(--ink);
+}
+.search-bar {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 8px;
+  max-width: 700px;
+  margin: 0 auto 24px;
+  background: var(--cream);
+  border: 3px solid var(--ink);
+  border-radius: 999px;
+  padding: 6px 6px 6px 28px;
+  align-items: center;
+  box-shadow: 5px 5px 0 var(--ink);
+}
+.search-bar input {
+  border: none;
+  background: transparent;
+  outline: none;
+  font-family: var(--font-body);
+  font-size: 14px;
+  color: var(--ink);
+  padding: 12px 0;
+  letter-spacing: 0.05em;
+}
+.search-bar input::placeholder { color: var(--ink-mute); }
+.search-bar .sbtn {
+  background: var(--accent);
+  color: var(--cream);
+  border: 2px solid var(--ink);
+  padding: 12px 26px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  cursor: pointer;
+}
+.theme-pills {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  flex-wrap: wrap;
+  max-width: 820px;
+  margin: 0 auto;
+}
+.theme-pills a {
+  padding: 9px 18px;
+  border-radius: 999px;
+  background: var(--cream);
+  border: 2px solid var(--ink);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink);
+  letter-spacing: 0.05em;
+  transition: all 0.15s;
+  box-shadow: 2px 2px 0 var(--ink);
+}
+.theme-pills a:hover { background: var(--accent-2); transform: translate(-1px,-1px); box-shadow: 4px 4px 0 var(--ink); }
+.theme-pills a:nth-child(2n) { background: var(--bg-pink); }
+.theme-pills a:nth-child(3n) { background: var(--accent-2); }
+
+/* ===== 記事グリッド ===== */
+.grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 48px 32px;
+}
+@media (max-width: 900px) { .grid-3 { grid-template-columns: repeat(2, 1fr); gap: 32px 20px;} }
+@media (max-width: 560px) { .grid-3 { grid-template-columns: 1fr; } }
+
+/* ===== Theme section ===== */
+.theme-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+.theme-card {
+  padding: 32px 28px;
+  background: var(--cream);
+  border: 3px solid var(--ink);
+  border-radius: 20px;
+  box-shadow: 5px 5px 0 var(--ink);
+  cursor: pointer;
+  position: relative;
+  transition: all 0.15s;
+  display: block;
+  min-height: 200px;
+}
+.theme-card:nth-child(1) { background: var(--accent-2); }
+.theme-card:nth-child(2) { background: var(--bg-pink); }
+.theme-card:nth-child(3) { background: var(--bg-mint); }
+.theme-card:nth-child(4) { background: var(--accent-soft); }
+.theme-card:nth-child(5) { background: var(--cream); }
+.theme-card:nth-child(6) { background: var(--accent); color: var(--cream); }
+.theme-card:hover { transform: translate(-3px,-3px); box-shadow: 8px 8px 0 var(--ink); }
+.theme-card .tnum {
+  font-family: var(--font-en);
+  font-style: italic;
+  font-weight: 900;
+  color: var(--accent-3);
+  font-size: 22px;
+  letter-spacing: 0.1em;
+  margin-bottom: 12px;
+  display: block;
+}
+.theme-card h4 {
+  font-size: 20px;
+  margin-bottom: 12px;
+  line-height: 1.7;
+}
+.theme-card p {
+  font-size: 13px;
+  color: var(--ink-soft);
+  line-height: 2;
+  margin-bottom: 20px;
+}
+.theme-card .theme-count {
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  color: var(--ink-mute);
+  border-top: 1px solid var(--line);
+  padding-top: 12px;
+  display: flex; justify-content: space-between;
+}
+@media (max-width: 900px) { .theme-grid { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 560px) { .theme-grid { grid-template-columns: 1fr; } }
+
+/* ===== Coaches ===== */
+.coaches-scroll {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+.coach-card {
+  display: block;
+  cursor: pointer;
+  background: var(--cream);
+  border: 3px solid var(--ink);
+  border-radius: 20px;
+  box-shadow: 6px 6px 0 var(--ink);
+  overflow: hidden;
+  transition: all 0.15s;
+}
+.coach-card:hover { transform: translate(-3px,-3px); box-shadow: 9px 9px 0 var(--ink); }
+.coach-card:nth-child(2) { background: var(--bg-mint); }
+.coach-card:nth-child(3) { background: var(--bg-pink); }
+.coach-card .c-thumb {
+  aspect-ratio: 4/3;
+  overflow: hidden;
+  position: relative;
+}
+.coach-card .c-body { padding: 24px 24px 28px; }
+.coach-card .c-body .cat {
+  font-family: var(--font-en);
+  font-style: italic;
+  color: var(--accent);
+  font-size: 11px;
+  letter-spacing: 0.25em;
+  margin-bottom: 8px;
+}
+.coach-card .c-body h3 {
+  font-size: 20px;
+  margin-bottom: 6px;
+  letter-spacing: 0.1em;
+}
+.coach-card .c-body .name-en {
+  font-family: var(--font-en);
+  font-style: italic;
+  font-size: 11px;
+  color: var(--ink-mute);
+  letter-spacing: 0.25em;
+  margin-bottom: 14px;
+}
+.coach-card .c-body .c-tagline {
+  font-family: var(--font-heading);
+  font-size: 13px;
+  color: var(--ink-soft);
+  line-height: 1.9;
+  margin-bottom: 16px;
+  padding-left: 14px;
+  border-left: 1px solid var(--accent-soft);
+}
+.coach-card .c-body .c-themes {
+  display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 16px;
+}
+.coach-card .c-body .c-themes span {
+  font-size: 10px; letter-spacing: 0.15em;
+  padding: 4px 10px; border-radius: 999px;
+  background: var(--bg-alt); color: var(--ink-soft);
+}
+.coach-card .c-body .c-meta {
+  display: flex; justify-content: space-between;
+  font-size: 11px; color: var(--ink-mute);
+  letter-spacing: 0.1em;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+}
+@media (max-width: 900px) { .coaches-scroll { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 560px) { .coaches-scroll { grid-template-columns: 1fr; } }
+
+/* ===== Voice quote ===== */
+.voice-section {
+  padding: 120px 0;
+  background: var(--bg-pink);
+  border-top: 3px solid var(--ink);
+  border-bottom: 3px solid var(--ink);
+}
+.voices {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 32px;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+.voice {
+  background: var(--cream);
+  padding: 36px 32px;
+  border: 3px solid var(--ink);
+  border-radius: 20px;
+  box-shadow: 5px 5px 0 var(--ink);
+  position: relative;
+  transform: rotate(-1deg);
+}
+.voice:nth-child(2) { transform: rotate(1.5deg); background: var(--accent-2); }
+.voice:nth-child(3) { transform: rotate(-0.5deg); background: var(--bg-mint); }
+.voice .qmark {
+  font-family: var(--font-en);
+  font-style: italic;
+  font-weight: 900;
+  font-size: 64px;
+  color: var(--accent);
+  line-height: 1;
+  margin-bottom: 8px;
+}
+.voice blockquote {
+  font-family: var(--font-heading);
+  font-size: 15px;
+  line-height: 2;
+  color: var(--ink);
+  margin-bottom: 20px;
+}
+.voice cite {
+  font-style: normal;
+  font-size: 12px;
+  color: var(--ink-mute);
+  letter-spacing: 0.15em;
+  display: block;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+}
+@media (max-width: 900px) { .voices { grid-template-columns: 1fr; } }
+
+/* ===== Newsletter CTA ===== */
+.newsletter {
+  padding: 100px 0;
+  text-align: center;
+  background: linear-gradient(135deg, var(--accent-2) 0%, var(--accent) 50%, var(--accent-3) 100%);
+  color: var(--cream);
+  position: relative;
+  overflow: hidden;
+}
+.newsletter::before {
+  content: "\2605";
+  position: absolute; left: 8%; top: 20%;
+  font-size: 80px; color: var(--cream); opacity: 0.3;
+  animation: spin 20s linear infinite;
+}
+.newsletter::after {
+  content: "\270E";
+  position: absolute; right: 10%; bottom: 20%;
+  font-size: 70px; color: var(--cream); opacity: 0.3;
+  transform: rotate(-20deg);
+}
+.newsletter .en { color: var(--accent-soft); }
+.newsletter h2 {
+  font-size: clamp(24px, 3vw, 34px);
+  color: var(--cream);
+  line-height: 1.7;
+  margin: 16px auto 24px;
+  max-width: 700px;
+  position: relative; z-index: 2;
+}
+.newsletter p {
+  color: color-mix(in srgb, var(--cream) 70%, transparent);
+  max-width: 520px;
+  margin: 0 auto 40px;
+  font-size: 14px;
+  line-height: 2;
+}
+.newsletter .form {
+  display: flex; gap: 12px;
+  max-width: 480px;
+  margin: 0 auto;
+  position: relative; z-index: 2;
+}
+.newsletter .form input {
+  flex: 1;
+  background: transparent;
+  border: 1px solid color-mix(in srgb, var(--cream) 30%, transparent);
+  color: var(--cream);
+  padding: 16px 24px;
+  border-radius: 999px;
+  font-family: var(--font-body);
+  font-size: 13px;
+  outline: none;
+  letter-spacing: 0.05em;
+}
+.newsletter .form input::placeholder { color: color-mix(in srgb, var(--cream) 50%, transparent); }
+.newsletter .form button {
+  background: var(--cream);
+  color: var(--ink);
+  border: none;
+  padding: 16px 30px;
+  border-radius: 999px;
+  font-size: 13px;
+  letter-spacing: 0.2em;
+  cursor: pointer;
+  font-weight: 500;
+}
+
+</style>
+</head>
+<body>
+
+<div id="nav"></div>
+
+<!-- HERO -->
+<section class="hero-portal">
+  <div class="container wide">
+    <div class="issue-strip">
+      <span><span class="en">Issue</span> <span class="issue-num">No.012</span> · 2026 Spring</span>
+      <span style="font-family: var(--font-en); font-style: italic; color: var(--ink-soft); font-size: 14px;">くうしる — 空知る</span>
+      <span>Coaching stories, interviewed.</span>
+    </div>
+
+    <div class="feature-grid reveal">
+      <a href="article.html" class="feature-main">
+        <div class="badge-wrap"><div class="spin-badge">NEW<br>STORY<br>★ 2026</div></div>
+        <div class="thumb" id="featThumb"></div>
+        <div class="overlay">
+          <span class="feat-tag">— This Week's Story —</span>
+          <h1 id="featTitle"></h1>
+          <div class="meta">
+            <span id="featCoach"></span>
+            <span>·</span>
+            <span id="featDate"></span>
+            <span>·</span>
+            <span id="featTime"></span>
+          </div>
+        </div>
+      </a>
+
+      <div class="feature-side" id="featSide">
+        <!-- 3 side items -->
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SEARCH / THEMES BAR -->
+<div class="search-bar-wrap">
+  <div class="container">
+    <form class="search-bar" onsubmit="event.preventDefault(); location.href='articles.html';">
+      <input placeholder="いまの悩みを、一言で。「自己肯定感」「将来の不安」など" />
+      <button class="sbtn" type="submit">さがす</button>
+    </form>
+    <div class="theme-pills" id="themePills"></div>
+  </div>
+</div>
+
+<!-- FEATURED ARTICLES -->
+<section class="section">
+  <div class="container wide">
+    <div class="section-head reveal">
+      <div>
+        <span class="eyebrow">Latest Interviews</span>
+        <h2>コーチングのあとに<br>生まれた、<span class="scribble-underline">小さな物語</span>。</h2>
+      </div>
+      <div class="head-right">
+        <a href="articles.html">すべての記事を見る <span>→</span></a>
+      </div>
+    </div>
+    <div class="grid-3 reveal" id="articlesGrid"></div>
+  </div>
+</section>
+
+<!-- THEMES -->
+<section class="section tone-alt" id="themes">
+  <div class="container wide">
+    <div class="section-head center reveal">
+      <span class="eyebrow">— Themes —</span>
+      <h2><span class="circle-mark">テーマ</span>から探す</h2>
+      <p style="color: var(--ink-soft); font-size: 14px; max-width: 520px; margin-top: 16px;">いまの自分が気になっていることから、記事やコーチに出会う。</p>
+    </div>
+    <div class="theme-grid reveal" id="themeGrid"></div>
+  </div>
+</section>
+
+<!-- COACHES -->
+<section class="section">
+  <div class="container wide">
+    <div class="section-head reveal">
+      <div>
+        <span class="eyebrow">Our Coaches</span>
+        <h2>話を聞いてくれる、<br><span class="scribble-underline">6人のコーチ</span>。</h2>
+      </div>
+      <div class="head-right">
+        <a href="coaches.html">すべてのコーチを見る <span>→</span></a>
+      </div>
+    </div>
+    <div class="coaches-scroll reveal" id="coachGrid"></div>
+  </div>
+</section>
+
+<!-- VOICES -->
+<section class="voice-section">
+  <div class="container wide">
+    <div class="section-head center reveal">
+      <span class="eyebrow">— Voices —</span>
+      <h2>くうしるを読んだ人の声</h2>
+    </div>
+    <div class="voices reveal">
+      <div class="voice">
+        <div class="qmark">"</div>
+        <blockquote>インタビューを読みながら泣きました。「わたしだけじゃなかった」と思えたのが、最初の一歩でした。</blockquote>
+        <cite>30代・会社員 / 2026.03</cite>
+      </div>
+      <div class="voice">
+        <div class="qmark">"</div>
+        <blockquote>コーチングって怪しいと思っていたけど、ここは静かで、押しつけがなくて。勇気をもって申し込みました。</blockquote>
+        <cite>40代・主婦 / 2026.02</cite>
+      </div>
+      <div class="voice">
+        <div class="qmark">"</div>
+        <blockquote>記事の一文一文が丁寧で、読みものとしても好きです。寝る前のお守りみたいに読んでいます。</blockquote>
+        <cite>30代・フリーランス / 2026.01</cite>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NEWSLETTER -->
+<section class="newsletter">
+  <div class="container">
+    <span class="en">— Letter —</span>
+    <h2>毎週日曜の夜に、<br>ちいさな手紙を。</h2>
+    <p>新しいインタビュー記事と、コーチからのエッセイを、週に一度だけお届けします。<br>登録解除はいつでもワンクリックで。</p>
+    <form class="form" onsubmit="event.preventDefault(); alert('登録ありがとうございます');">
+      <input type="email" placeholder="your@email.com" required />
+      <button type="submit">登録する</button>
+    </form>
+  </div>
+</section>
+
+<div id="foot"></div>
+
+<script src="assets/data.js?v=4"></script>
+<script>
+  document.getElementById('nav').innerHTML = window.renderPortalNav('index.html');
+  document.getElementById('foot').innerHTML = window.renderPortalFooter();
+
+  const D = window.PORTAL_DATA;
+
+  // Feature main
+  const feat = D.articles[0];
+  document.getElementById('featThumb').innerHTML = `<div class="portrait-art">${window.wideSceneSvg(feat.art)}</div>`;
+  document.getElementById('featTitle').textContent = feat.title;
+  document.getElementById('featCoach').textContent = 'Coach: ' + feat.coach;
+  document.getElementById('featDate').textContent = feat.date;
+  document.getElementById('featTime').textContent = feat.readTime;
+
+  // Side items (next 3)
+  const side = document.getElementById('featSide');
+  D.articles.slice(1, 4).forEach(a => {
+    const el = document.createElement('a');
+    el.href = 'article.html?id=' + a.id;
+    el.className = 'side-item';
+    el.innerHTML = `
+      <div class="side-thumb"><div class="portrait-art">${window.portraitSvg(a.art)}</div></div>
+      <div class="side-body">
+        <div class="cat">${a.catLabel}</div>
+        <h3>${a.title}</h3>
+        <div class="meta">${a.coach} · ${a.date}</div>
+      </div>`;
+    side.appendChild(el);
+  });
+
+  // Theme pills
+  const pills = document.getElementById('themePills');
+  D.themes.slice(0, 6).forEach(t => {
+    pills.innerHTML += `<a href="articles.html?theme=${t.slug}">#${t.label}</a>`;
+  });
+
+  // Articles grid (6 more)
+  const ag = document.getElementById('articlesGrid');
+  D.articles.slice(1, 7).forEach(a => {
+    const c = document.createElement('a');
+    c.href = 'article.html?id=' + a.id;
+    c.className = 'article-card';
+    c.innerHTML = `
+      <div class="thumb"><div class="portrait-art">${window.portraitSvg(a.art)}</div></div>
+      <div class="num">No. ${a.num}</div>
+      <div class="cat">${a.catLabel}</div>
+      <h3>${a.title}</h3>
+      <p class="excerpt">${a.excerpt}</p>
+      <div class="meta">
+        <span class="coach-name">${a.coach}</span>
+        <span>${a.date}</span>
+      </div>`;
+    ag.appendChild(c);
+  });
+
+  // Theme grid
+  const tg = document.getElementById('themeGrid');
+  D.themes.forEach((t, i) => {
+    const n = String(i + 1).padStart(2, '0');
+    tg.innerHTML += `
+      <a href="articles.html?theme=${t.slug}" class="theme-card">
+        <span class="tnum">No. ${n}</span>
+        <h4>${t.label}</h4>
+        <p>${t.desc}</p>
+        <div class="theme-count">
+          <span>${t.count} articles</span>
+          <span>→</span>
+        </div>
+      </a>`;
+  });
+
+  // Coach grid (3)
+  const cg = document.getElementById('coachGrid');
+  D.coaches.slice(0, 3).forEach(c => {
+    const link = c.id === 'c01' ? 'coach-sugaya.html' : 'coach.html?id=' + c.id;
+    cg.innerHTML += `
+      <a href="${link}" class="coach-card">
+        <div class="c-thumb"><div class="portrait-art">${window.portraitSvg(c.art)}</div></div>
+        <div class="c-body">
+          <div class="cat">${c.role}</div>
+          <h3>${c.name}</h3>
+          <div class="name-en">${c.nameEn}</div>
+          <p class="c-tagline">${c.tagline}</p>
+          <div class="c-themes">${c.themes.map(t=>`<span>${t}</span>`).join('')}</div>
+          <div class="c-meta">
+            <span>${c.location}</span>
+            <span>${c.sessions}+ sessions</span>
+          </div>
+        </div>
+      </a>`;
+  });
+
+  window.initReveal();
+</script>
+</body>
+</html>

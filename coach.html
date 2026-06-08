@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Coach | くうしる</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;500;700;800&family=Zen+Maru+Gothic:wght@500;700;900&family=Fraunces:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Caveat:wght@500;600;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/theme.css?v=3">
+<style>
+.coach-hero {
+  padding: 60px 0 100px;
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  gap: 80px;
+  align-items: center;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding-left: 40px;
+  padding-right: 40px;
+}
+.coach-hero .photo {
+  aspect-ratio: 4/5;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 40px 80px -40px rgba(46,42,36,0.25);
+}
+.coach-hero .crumbs {
+  font-size: 11px; letter-spacing: 0.2em; color: var(--ink-mute);
+  margin-bottom: 20px;
+}
+.coach-hero .crumbs a { color: var(--ink-soft); }
+.coach-hero .role {
+  font-family: var(--font-en);
+  font-style: italic;
+  color: var(--accent);
+  font-size: 13px;
+  letter-spacing: 0.3em;
+  margin-bottom: 18px;
+}
+.coach-hero h1 {
+  font-size: clamp(32px, 4vw, 48px);
+  letter-spacing: 0.15em;
+  margin-bottom: 8px;
+}
+.coach-hero .name-en {
+  font-family: var(--font-en);
+  font-style: italic;
+  color: var(--ink-mute);
+  font-size: 14px;
+  letter-spacing: 0.3em;
+  margin-bottom: 32px;
+}
+.coach-hero .tagline {
+  font-family: var(--font-heading);
+  font-size: 20px;
+  line-height: 1.9;
+  color: var(--ink);
+  padding: 24px 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 28px;
+}
+.coach-hero .bio {
+  font-size: 14px;
+  line-height: 2;
+  color: var(--ink-soft);
+  margin-bottom: 32px;
+}
+.coach-hero .meta {
+  display: flex; gap: 20px; flex-wrap: wrap; margin-bottom: 32px;
+}
+.coach-hero .ctas { display: flex; gap: 12px; flex-wrap: wrap; }
+
+.stats-row {
+  background: var(--bg-alt);
+  padding: 40px 0;
+}
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+  text-align: center;
+}
+.stats-grid .s .v {
+  font-family: var(--font-en);
+  font-style: italic;
+  color: var(--accent);
+  font-size: 40px;
+  display: block;
+  line-height: 1;
+}
+.stats-grid .s .l {
+  font-size: 11px; color: var(--ink-mute);
+  letter-spacing: 0.25em; margin-top: 10px;
+}
+
+/* Coach's own story — editorial interview */
+.coach-story {
+  padding: 120px 0;
+  background: var(--bg-alt);
+  position: relative;
+  overflow: hidden;
+}
+.coach-story::before {
+  content: "";
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(ellipse at 10% 20%, color-mix(in srgb, var(--accent) 8%, transparent), transparent 50%),
+    radial-gradient(ellipse at 90% 80%, color-mix(in srgb, var(--accent-soft) 40%, transparent), transparent 50%);
+  pointer-events: none;
+}
+.coach-story .wrap {
+  max-width: 1100px; margin: 0 auto; padding: 0 40px;
+  position: relative;
+}
+.coach-story .label {
+  font-family: var(--font-en);
+  font-style: italic;
+  font-size: 13px;
+  letter-spacing: 0.25em;
+  color: var(--accent);
+  margin-bottom: 18px;
+}
+.coach-story h2 {
+  font-family: var(--font-heading);
+  font-size: clamp(28px, 4vw, 46px);
+  line-height: 1.55;
+  letter-spacing: 0.08em;
+  white-space: pre-line;
+  margin-bottom: 40px;
+  max-width: 880px;
+}
+.coach-story .story-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.3fr;
+  gap: 60px;
+  align-items: start;
+  margin-top: 60px;
+}
+.coach-story .story-photo {
+  aspect-ratio: 3/4;
+  overflow: hidden;
+  position: relative;
+  box-shadow: 0 30px 60px -30px rgba(46,42,36,0.2);
+}
+.coach-story .story-photo .tag {
+  position: absolute; bottom: 16px; left: 16px;
+  background: var(--cream);
+  font-family: var(--font-en); font-style: italic;
+  font-size: 11px; letter-spacing: 0.25em;
+  padding: 10px 14px;
+  color: var(--ink-soft);
+}
+.coach-story .pull {
+  font-family: var(--font-heading);
+  font-size: 19px;
+  line-height: 2.1;
+  color: var(--ink);
+  padding: 24px 0 28px 28px;
+  border-left: 2px solid var(--accent);
+  margin-bottom: 32px;
+  letter-spacing: 0.04em;
+}
+.coach-story .intro {
+  font-size: 14px;
+  line-height: 2.2;
+  color: var(--ink-soft);
+  margin-bottom: 28px;
+}
+.coach-story .why-block {
+  background: var(--cream);
+  padding: 32px 36px;
+  border: 1px solid var(--line);
+}
+.coach-story .why-block .k {
+  font-family: var(--font-en);
+  font-style: italic;
+  font-size: 12px; letter-spacing: 0.25em;
+  color: var(--accent);
+  margin-bottom: 14px;
+}
+.coach-story .why-block .t {
+  font-family: var(--font-heading);
+  font-size: 15px;
+  line-height: 2.1;
+  color: var(--ink);
+}
+.coach-story .read-cta {
+  margin-top: 32px;
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 12px; letter-spacing: 0.25em;
+  color: var(--ink);
+  border-bottom: 1px solid var(--ink);
+  padding-bottom: 6px;
+}
+.coach-story .read-cta .min {
+  font-family: var(--font-en); font-style: italic;
+  color: var(--ink-mute);
+  letter-spacing: 0.1em;
+}
+
+/* Interviews of this coach */
+.coach-section { padding: 100px 0; }
+.grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 40px 28px;
+}
+
+/* CTA */
+.coach-cta {
+  background: var(--ink);
+  color: var(--cream);
+  padding: 100px 0;
+  text-align: center;
+}
+.coach-cta .en { color: var(--accent-soft); }
+.coach-cta h2 { color: var(--cream); font-size: clamp(24px, 3vw, 34px); margin: 16px 0 24px; line-height: 1.7; }
+.coach-cta p { color: color-mix(in srgb, var(--cream) 70%, transparent); font-size: 14px; max-width: 540px; margin: 0 auto 36px; line-height: 2;}
+.coach-cta .btn-cta { background: var(--cream); color: var(--ink); padding: 18px 40px; border-radius: 999px; font-size: 13px; letter-spacing: 0.2em; display: inline-flex; gap: 12px; }
+
+@media (max-width: 900px) {
+  .coach-hero { grid-template-columns: 1fr; gap: 48px; }
+  .coach-hero .photo { max-width: 400px; margin: 0 auto; }
+  .stats-grid { grid-template-columns: 1fr 1fr; gap: 24px;}
+  .grid-3 { grid-template-columns: 1fr 1fr; }
+  .coach-story .story-grid { grid-template-columns: 1fr; gap: 40px; }
+  .coach-story .story-photo { max-width: 420px; margin: 0 auto; }
+}
+@media (max-width: 560px) { .grid-3 { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<div id="nav"></div>
+
+<section class="coach-hero">
+  <div class="photo"><div class="portrait-art" id="photo"></div></div>
+  <div>
+    <div class="crumbs"><a href="index.html">HOME</a> / <a href="coaches.html">COACHES</a> / <span id="crumbName"></span></div>
+    <div class="role" id="role"></div>
+    <h1 id="name"></h1>
+    <div class="name-en" id="nameEn"></div>
+    <div class="tagline" id="tagline"></div>
+    <p class="bio" id="bio"></p>
+    <div class="meta">
+      <span class="chip"><span class="dot"></span><span id="loc"></span></span>
+      <span class="chip"><span class="dot"></span>オンライン対応</span>
+      <span class="chip"><span class="dot"></span>初回60分無料</span>
+    </div>
+    <div class="ctas" id="ctas"></div>
+  </div>
+</section>
+
+<div class="stats-row">
+  <div class="container wide">
+    <div class="stats-grid">
+      <div class="s"><span class="v" id="sYears"></span><span class="l">Years of Coaching</span></div>
+      <div class="s"><span class="v" id="sSessions"></span><span class="l">Sessions</span></div>
+      <div class="s"><span class="v" id="sThemes"></span><span class="l">Themes</span></div>
+      <div class="s"><span class="v">★ 4.9</span><span class="l">Client Rating</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- Photo gallery (only when coach has uploaded photos) -->
+<section id="galSection" style="display:none;padding:80px 0 40px;">
+  <div class="container wide">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow">— Portrait Gallery —</span>
+        <h2 style="font-size: clamp(22px, 2.4vw, 30px);">普段の表情、そのままに。</h2>
+      </div>
+    </div>
+    <div id="galGrid" style="display:grid;grid-template-columns:repeat(4,1fr);gap:14px;"></div>
+  </div>
+</section>
+
+<style>
+@media (max-width: 900px) { #galGrid { grid-template-columns: 1fr 1fr !important; } }
+.gal-cell { aspect-ratio: 4/5; overflow: hidden; position: relative; box-shadow: 0 20px 40px -30px rgba(46,42,36,.18); background: var(--cream); }
+.gal-cell img { width: 100%; height: 100%; object-fit: contain; display: block; transition: transform .6s ease; }
+.gal-cell:hover img { transform: scale(1.03); }
+</style>
+
+<!-- Coach's own interview / why I coach -->
+<section class="coach-story" id="storySection">
+  <div class="wrap">
+    <div class="label">— Coach Interview —</div>
+    <h2 id="storyTitle"></h2>
+    <div class="story-grid">
+      <div class="story-photo">
+        <div class="portrait-art" id="storyPhoto"></div>
+        <div class="tag">Portrait</div>
+      </div>
+      <div>
+        <div class="pull" id="storyExcerpt"></div>
+        <p class="intro" id="storyIntro"></p>
+        <div class="why-block">
+          <div class="k">— Why I Coach —</div>
+          <div class="t" id="storyWhy"></div>
+        </div>
+        <a href="#" class="read-cta" id="storyReadMore">
+          インタビュー全文を読む <span class="min" id="storyMin"></span> <span>→</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="coach-section">
+  <div class="container wide">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow">— Client Stories —</span>
+        <h2 style="font-size: clamp(22px, 2.4vw, 30px);">このコーチから<br>生まれた物語</h2>
+      </div>
+      <div class="head-right"><a href="articles.html">すべての記事を見る <span>→</span></a></div>
+    </div>
+    <div class="grid-3" id="intList"></div>
+  </div>
+</section>
+
+<section class="coach-cta">
+  <div class="container">
+    <span class="en">— Free Consultation —</span>
+    <h2>まずは60分、<br>話を聞いてもらうだけの時間を。</h2>
+    <p>何かを決めてもらう必要はありません。合わないと感じたら、静かにお断りいただいて大丈夫です。</p>
+    <a href="#" class="btn-cta">無料相談を予約する <span>→</span></a>
+  </div>
+</section>
+
+<div id="foot"></div>
+
+<script src="assets/data.js?v=4"></script>
+<script>
+  document.getElementById('nav').innerHTML = window.renderPortalNav('coaches.html');
+  document.getElementById('foot').innerHTML = window.renderPortalFooter();
+
+  const D = window.PORTAL_DATA;
+  const id = new URLSearchParams(location.search).get('id') || D.coaches[1].id;
+  const c = window.findCoach(id) || D.coaches[1];
+
+  document.title = c.name + ' | くうしる';
+  const photoEl = document.getElementById('photo');
+  if (c.photos && c.photos.portrait) {
+    photoEl.innerHTML = `<img src="${c.photos.portrait}" alt="${c.name}" style="width:100%;height:100%;object-fit:cover;object-position:center top;display:block;">`;
+  } else {
+    photoEl.innerHTML = window.portraitSvg(c.art);
+  }
+  document.getElementById('crumbName').textContent = c.name;
+  document.getElementById('role').textContent = c.role;
+  document.getElementById('name').textContent = c.name;
+  document.getElementById('nameEn').textContent = c.nameEn;
+  document.getElementById('tagline').textContent = c.tagline;
+  document.getElementById('bio').textContent = c.bio;
+  document.getElementById('loc').textContent = c.location;
+  document.getElementById('sYears').textContent = c.years;
+  document.getElementById('sSessions').textContent = c.sessions + '+';
+  document.getElementById('sThemes').textContent = c.themes.length;
+
+  // CTAs (LINE優先)
+  const cta = document.getElementById('ctas');
+  if (c.contact && c.contact.line) {
+    cta.innerHTML = `
+      <a href="${c.contact.line}" target="_blank" rel="noopener" class="btn btn-primary" style="background:#06C755;">
+        <span style="display:inline-flex;align-items:center;gap:8px;">
+          <svg width="18" height="18" viewBox="0 0 36 36" fill="currentColor"><path d="M18 3C9.16 3 2 8.92 2 16.21c0 6.53 5.74 12 13.49 13.04.52.11 1.24.34 1.42.78.16.4.11 1.02.05 1.42l-.23 1.39c-.07.4-.32 1.6 1.4.87 1.71-.73 9.23-5.43 12.59-9.31C32.62 21.62 34 19.07 34 16.21 34 8.92 26.84 3 18 3z"/></svg>
+          LINEで無料相談する
+        </span>
+      </a>
+      <a href="#voices" class="btn btn-ghost">体験談を読む <span class="arr">→</span></a>`;
+  } else {
+    cta.innerHTML = `
+      <a href="#" class="btn btn-primary">無料相談を予約する <span class="arr">→</span></a>
+      <a href="#" class="btn btn-ghost">メッセージで相談 <span class="arr">→</span></a>`;
+  }
+
+  // Photo gallery
+  if (c.photos && c.photos.gallery && c.photos.gallery.length) {
+    document.getElementById('galSection').style.display = 'block';
+    const gg = document.getElementById('galGrid');
+    c.photos.gallery.forEach(src => {
+      gg.innerHTML += `<div class="gal-cell"><img src="${src}" alt="${c.name}"></div>`;
+    });
+  }
+
+  // Coach's own interview
+  if (c.story) {
+    document.getElementById('storyTitle').textContent = c.story.title;
+    const sp = document.getElementById('storyPhoto');
+    if (c.photos && c.photos.portrait) {
+      sp.innerHTML = `<img src="${c.photos.portrait}" alt="${c.name}" style="width:100%;height:100%;object-fit:cover;object-position:center top;display:block;">`;
+    } else {
+      sp.innerHTML = window.portraitSvg(c.art);
+    }
+    document.getElementById('storyExcerpt').textContent = c.story.excerpt;
+    document.getElementById('storyIntro').textContent = c.bio;
+    document.getElementById('storyWhy').textContent = c.story.why;
+    document.getElementById('storyMin').textContent = c.story.readTime;
+    document.getElementById('storyReadMore').href = 'coach-story.html?id=' + c.id;
+  } else {
+    document.getElementById('storySection').style.display = 'none';
+  }
+
+  const mine = D.articles.filter(a => a.coachId === c.id);
+  const list = mine.length ? mine : D.articles.slice(0, 3);
+  const il = document.getElementById('intList');
+  list.slice(0, 6).forEach(a => {
+    il.innerHTML += `
+      <a href="article.html?id=${a.id}" class="article-card">
+        <div class="thumb"><div class="portrait-art">${window.portraitSvg(a.art)}</div></div>
+        <div class="num">No. ${a.num}</div>
+        <div class="cat">${a.catLabel}</div>
+        <h3>${a.title}</h3>
+        <p class="excerpt">${a.excerpt}</p>
+        <div class="meta"><span class="coach-name">${a.client}</span><span>${a.date}</span></div>
+      </a>`;
+  });
+</script>
+</body>
+</html>

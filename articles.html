@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Interviews | くうしる</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;500;700;800&family=Zen+Maru+Gothic:wght@500;700;900&family=Fraunces:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Caveat:wght@500;600;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/theme.css?v=3">
+<style>
+.page-head {
+  padding: 80px 0 60px;
+  text-align: center;
+  border-bottom: 1px solid var(--line);
+}
+.page-head .eyebrow {
+  font-family: var(--font-en);
+  font-style: italic;
+  color: var(--accent);
+  font-size: 14px;
+  letter-spacing: 0.3em;
+  display: inline-block;
+  margin-bottom: 18px;
+}
+.page-head h1 {
+  font-size: clamp(28px, 3.5vw, 44px);
+  line-height: 1.6;
+  margin-bottom: 18px;
+}
+.page-head p {
+  color: var(--ink-soft);
+  max-width: 560px;
+  margin: 0 auto;
+  font-size: 14px;
+  line-height: 2;
+}
+
+/* Filter rail */
+.filter-rail {
+  position: sticky;
+  top: 72px;
+  z-index: 50;
+  background: color-mix(in srgb, var(--bg) 92%, transparent);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--line);
+  padding: 18px 0;
+}
+.filter-inner {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  gap: 20px;
+  align-items: center;
+}
+.filter-chips {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.filter-chips button {
+  padding: 7px 16px;
+  border-radius: 999px;
+  background: transparent;
+  border: 1px solid var(--line);
+  font-size: 12px;
+  color: var(--ink-soft);
+  cursor: pointer;
+  letter-spacing: 0.08em;
+  font-family: inherit;
+  transition: all 0.2s;
+}
+.filter-chips button.active, .filter-chips button:hover {
+  background: var(--ink);
+  color: var(--cream);
+  border-color: var(--ink);
+}
+.filter-coach {
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+}
+.filter-coach select {
+  padding: 8px 14px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--cream);
+  font-family: inherit;
+  font-size: 12px;
+  color: var(--ink-soft);
+  cursor: pointer;
+  letter-spacing: 0.1em;
+  outline: none;
+}
+.filter-sort {
+  font-size: 12px;
+  color: var(--ink-mute);
+  letter-spacing: 0.1em;
+}
+.filter-sort select {
+  padding: 6px 10px;
+  background: transparent;
+  border: none;
+  font-family: inherit;
+  color: var(--ink);
+  border-bottom: 1px solid var(--line);
+  cursor: pointer;
+  outline: none;
+  font-size: 12px;
+}
+
+@media (max-width: 760px) {
+  .filter-inner { grid-template-columns: 1fr; }
+  .filter-rail { position: static; }
+}
+
+.list-section { padding: 64px 0 120px; }
+.grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 48px 32px;
+}
+@media (max-width: 900px) { .grid-3 { grid-template-columns: 1fr 1fr; gap: 32px 20px;} }
+@media (max-width: 560px) { .grid-3 { grid-template-columns: 1fr; } }
+
+.result-count {
+  margin-bottom: 32px;
+  font-size: 12px;
+  color: var(--ink-mute);
+  letter-spacing: 0.2em;
+}
+.result-count span { color: var(--accent); font-family: var(--font-en); font-style: italic; font-size: 14px; }
+
+.no-results {
+  text-align: center;
+  padding: 80px 0;
+  color: var(--ink-mute);
+}
+</style>
+</head>
+<body>
+<div id="nav"></div>
+
+<section class="page-head">
+  <div class="container">
+    <span class="eyebrow">— All Interviews —</span>
+    <h1>7つの対話、<br>それぞれの小さな物語。</h1>
+    <p>コーチングを経験した方たちの、変化のあとの言葉。特別な成功譚ではなく、日々の中にある静かな気づきを集めています。</p>
+  </div>
+</section>
+
+<div class="filter-rail">
+  <div class="container wide">
+    <div class="filter-inner">
+      <div class="filter-chips" id="catChips">
+        <button data-cat="all" class="active">すべて</button>
+      </div>
+      <div class="filter-coach">
+        <label style="font-size:11px;letter-spacing:0.2em;color:var(--ink-mute);">Coach</label>
+        <select id="coachSelect"><option value="all">すべて</option></select>
+      </div>
+      <div class="filter-sort">
+        <label>Sort</label>
+        <select id="sortSelect">
+          <option value="new">新着順</option>
+          <option value="time">短く読める順</option>
+        </select>
+      </div>
+    </div>
+  </div>
+</div>
+
+<section class="list-section">
+  <div class="container wide">
+    <div class="result-count"><span id="countNum">0</span> INTERVIEWS</div>
+    <div class="grid-3" id="grid"></div>
+    <div id="empty" class="no-results" style="display:none;">条件に合う記事が見つかりませんでした。</div>
+  </div>
+</section>
+
+<div id="foot"></div>
+
+<script src="assets/data.js?v=4"></script>
+<script>
+  document.getElementById('nav').innerHTML = window.renderPortalNav('articles.html');
+  document.getElementById('foot').innerHTML = window.renderPortalFooter();
+
+  const D = window.PORTAL_DATA;
+  const cats = [{slug:'all', label:'すべて'}, ...D.themes.map(t => ({slug: t.slug, label: t.label}))];
+  const chipsEl = document.getElementById('catChips');
+  chipsEl.innerHTML = cats.map(c => `<button data-cat="${c.slug}" class="${c.slug==='all'?'active':''}">${c.label}</button>`).join('');
+
+  const coachSel = document.getElementById('coachSelect');
+  D.coaches.forEach(c => { coachSel.innerHTML += `<option value="${c.id}">${c.name}</option>`; });
+
+  let state = { cat: 'all', coach: 'all', sort: 'new' };
+
+  // init from URL
+  const urlParam = new URLSearchParams(location.search).get('theme');
+  if (urlParam) state.cat = urlParam;
+
+  function render() {
+    let list = D.articles.slice();
+    if (state.cat !== 'all') list = list.filter(a => a.cat === state.cat);
+    if (state.coach !== 'all') list = list.filter(a => a.coachId === state.coach);
+    if (state.sort === 'time') list.sort((a,b) => parseInt(a.readTime) - parseInt(b.readTime));
+
+    document.getElementById('countNum').textContent = String(list.length).padStart(2, '0');
+    const g = document.getElementById('grid');
+    g.innerHTML = '';
+    document.getElementById('empty').style.display = list.length ? 'none' : 'block';
+
+    list.forEach(a => {
+      const c = document.createElement('a');
+      c.href = 'article.html?id=' + a.id;
+      c.className = 'article-card';
+      c.innerHTML = `
+        <div class="thumb"><div class="portrait-art">${window.portraitSvg(a.art)}</div></div>
+        <div class="num">No. ${a.num}</div>
+        <div class="cat">${a.catLabel}</div>
+        <h3>${a.title}</h3>
+        <p class="excerpt">${a.excerpt}</p>
+        <div class="meta">
+          <span class="coach-name">${a.coach}</span>
+          <span>${a.date}</span>
+        </div>`;
+      g.appendChild(c);
+    });
+  }
+
+  // Apply active chip from URL param
+  document.querySelectorAll('#catChips button').forEach(b => {
+    if (b.dataset.cat === state.cat) {
+      document.querySelectorAll('#catChips button').forEach(x => x.classList.remove('active'));
+      b.classList.add('active');
+    }
+    b.addEventListener('click', () => {
+      document.querySelectorAll('#catChips button').forEach(x => x.classList.remove('active'));
+      b.classList.add('active');
+      state.cat = b.dataset.cat;
+      render();
+    });
+  });
+  coachSel.addEventListener('change', e => { state.coach = e.target.value; render(); });
+  document.getElementById('sortSelect').addEventListener('change', e => { state.sort = e.target.value; render(); });
+
+  render();
+</script>
+</body>
+</html>

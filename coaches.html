@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Coaches | くうしる</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;500;700;800&family=Zen+Maru+Gothic:wght@500;700;900&family=Fraunces:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Caveat:wght@500;600;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/theme.css?v=3">
+<style>
+.page-head {
+  padding: 80px 0 56px;
+  text-align: center;
+  border-bottom: 1px solid var(--line);
+}
+.page-head .eyebrow {
+  font-family: var(--font-en);
+  font-style: italic;
+  color: var(--accent);
+  font-size: 14px;
+  letter-spacing: 0.3em;
+  margin-bottom: 18px;
+  display: inline-block;
+}
+.page-head h1 {
+  font-size: clamp(28px, 3.5vw, 42px);
+  line-height: 1.6;
+  margin-bottom: 18px;
+}
+.page-head p {
+  color: var(--ink-soft);
+  max-width: 580px;
+  margin: 0 auto;
+  font-size: 14px;
+  line-height: 2;
+}
+
+.filter-rail {
+  background: var(--bg-alt);
+  padding: 20px 0;
+  border-bottom: 1px solid var(--line);
+}
+.filter-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+.filter-chips {
+  display: flex; gap: 8px; flex-wrap: wrap;
+}
+.filter-chips button {
+  padding: 8px 18px;
+  border-radius: 999px;
+  background: transparent;
+  border: 1px solid var(--line);
+  font-size: 12px;
+  color: var(--ink-soft);
+  cursor: pointer;
+  letter-spacing: 0.1em;
+  font-family: inherit;
+  transition: all 0.2s;
+}
+.filter-chips button.active {
+  background: var(--ink); color: var(--cream); border-color: var(--ink);
+}
+.filter-count {
+  font-size: 12px;
+  color: var(--ink-mute);
+  letter-spacing: 0.2em;
+}
+.filter-count span { font-family: var(--font-en); font-style: italic; color: var(--accent); font-size: 14px; }
+
+.list-section { padding: 72px 0 120px; }
+
+/* List-style coach card (large, horizontal) */
+.coach-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+.coach-row {
+  display: grid;
+  grid-template-columns: 1.1fr 1.4fr auto;
+  gap: 48px;
+  padding: 48px 0;
+  border-bottom: 1px solid var(--line);
+  align-items: center;
+  text-decoration: none;
+  color: inherit;
+  transition: background 0.2s;
+}
+.coach-row:hover { background: color-mix(in srgb, var(--bg-alt) 50%, transparent); }
+.coach-row .c-thumb {
+  aspect-ratio: 5/4;
+  position: relative;
+  overflow: hidden;
+}
+.coach-row .c-body .n-en {
+  font-family: var(--font-en);
+  font-style: italic;
+  color: var(--accent);
+  font-size: 12px;
+  letter-spacing: 0.3em;
+  margin-bottom: 8px;
+}
+.coach-row .c-body h3 {
+  font-size: 28px;
+  margin-bottom: 10px;
+  letter-spacing: 0.1em;
+}
+.coach-row .c-body .role {
+  font-size: 12px;
+  color: var(--ink-mute);
+  letter-spacing: 0.2em;
+  margin-bottom: 20px;
+}
+.coach-row .c-body .tag {
+  font-family: var(--font-heading);
+  font-size: 17px;
+  line-height: 1.9;
+  color: var(--ink);
+  margin-bottom: 18px;
+  padding-left: 16px;
+  border-left: 1px solid var(--accent);
+}
+.coach-row .c-body .bio {
+  font-size: 13px;
+  color: var(--ink-soft);
+  line-height: 2;
+  margin-bottom: 16px;
+}
+.coach-row .c-body .themes {
+  display: flex; gap: 8px; flex-wrap: wrap;
+}
+.coach-row .c-body .themes span {
+  padding: 5px 12px;
+  background: var(--cream);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  color: var(--ink-soft);
+}
+.coach-row .c-stats {
+  display: flex; flex-direction: column; gap: 20px;
+  text-align: center;
+  padding-left: 32px;
+  border-left: 1px solid var(--line);
+}
+.coach-row .c-stats .stat .v {
+  font-family: var(--font-en);
+  font-style: italic;
+  font-size: 30px;
+  color: var(--ink);
+  display: block;
+  line-height: 1;
+}
+.coach-row .c-stats .stat .l {
+  font-size: 10px;
+  color: var(--ink-mute);
+  letter-spacing: 0.25em;
+  margin-top: 8px;
+  text-transform: uppercase;
+}
+.coach-row .c-stats .see-more {
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  color: var(--accent);
+  padding-top: 8px;
+  border-top: 1px solid var(--line);
+}
+
+@media (max-width: 900px) {
+  .coach-row { grid-template-columns: 1fr; gap: 24px; padding: 36px 0;}
+  .coach-row .c-stats { flex-direction: row; padding-left: 0; border-left: none; border-top: 1px solid var(--line); padding-top: 20px; justify-content: space-around;}
+}
+</style>
+</head>
+<body>
+<div id="nav"></div>
+
+<section class="page-head">
+  <div class="container">
+    <span class="eyebrow">— Our Coaches —</span>
+    <h1>話を聞いてくれる、<br>6人のコーチたち。</h1>
+    <p>それぞれ違う分野、違う距離感、違う言葉遣い。あなたに合いそうな人を、ゆっくり眺めてみてください。</p>
+  </div>
+</section>
+
+<div class="filter-rail">
+  <div class="container wide">
+    <div class="filter-inner">
+      <div class="filter-chips" id="themeChips">
+        <button data-theme="all" class="active">すべて</button>
+      </div>
+      <div class="filter-count"><span id="count">0</span> COACHES</div>
+    </div>
+  </div>
+</div>
+
+<section class="list-section">
+  <div class="container wide">
+    <div class="coach-list" id="list"></div>
+  </div>
+</section>
+
+<div id="foot"></div>
+
+<script src="assets/data.js?v=4"></script>
+<script>
+  document.getElementById('nav').innerHTML = window.renderPortalNav('coaches.html');
+  document.getElementById('foot').innerHTML = window.renderPortalFooter();
+
+  const D = window.PORTAL_DATA;
+  const allThemes = [...new Set(D.coaches.flatMap(c => c.themes))];
+  const chipsEl = document.getElementById('themeChips');
+  allThemes.forEach(t => {
+    chipsEl.innerHTML += `<button data-theme="${t}">${t}</button>`;
+  });
+
+  let state = { theme: 'all' };
+
+  function render() {
+    let list = D.coaches.slice();
+    if (state.theme !== 'all') list = list.filter(c => c.themes.includes(state.theme));
+    document.getElementById('count').textContent = String(list.length).padStart(2, '0');
+    const ul = document.getElementById('list');
+    ul.innerHTML = '';
+    list.forEach(c => {
+      const link = c.id === 'c01' ? 'coach-sugaya.html' : 'coach.html?id=' + c.id;
+      const row = document.createElement('a');
+      row.href = link;
+      row.className = 'coach-row';
+      const thumbInner = (c.photos && c.photos.portrait)
+        ? `<img src="${c.photos.portrait}" alt="${c.name}" style="width:100%;height:100%;object-fit:cover;object-position:center top;display:block;">`
+        : `<div class="portrait-art">${window.portraitSvg(c.art)}</div>`;
+      row.innerHTML = `
+        <div class="c-thumb">${thumbInner}</div>
+        <div class="c-body">
+          <div class="n-en">${c.nameEn}</div>
+          <h3>${c.name}</h3>
+          <div class="role">${c.role.toUpperCase()}</div>
+          <p class="tag">${c.tagline}</p>
+          <p class="bio">${c.bio}</p>
+          <div class="themes">${c.themes.map(t => `<span>#${t}</span>`).join('')}</div>
+        </div>
+        <div class="c-stats">
+          <div class="stat"><span class="v">${c.years}</span><span class="l">Years</span></div>
+          <div class="stat"><span class="v">${c.sessions}+</span><span class="l">Sessions</span></div>
+          <div class="see-more">PROFILE →</div>
+          <a href="coach-story.html?id=${c.id}" class="see-more" style="color:var(--ink-soft);text-decoration:underline;text-underline-offset:4px;" onclick="event.stopPropagation()">INTERVIEW</a>
+        </div>`;
+      ul.appendChild(row);
+    });
+  }
+
+  document.querySelectorAll('#themeChips button').forEach(b => {
+    b.addEventListener('click', () => {
+      document.querySelectorAll('#themeChips button').forEach(x => x.classList.remove('active'));
+      b.classList.add('active');
+      state.theme = b.dataset.theme;
+      render();
+    });
+  });
+
+  render();
+</script>
+</body>
+</html>
